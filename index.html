@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广西生态环境智慧监测平台展示</title>
+    <style>
+        /* ==========================================================================
+           1. 🔵 户外展出专用版：深邃科技蓝渐变（抗强光、高对比度、防炫光）
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #050d1e 0%, #0d1b3a 60%, #12254f 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            color: #ffffff; 
+        }
+
+        .tech-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.18) 0%, transparent 65%),
+                radial-gradient(rgba(0, 242, 254, 0.15) 1.5px, transparent 1.5px);
+            background-size: 100% 100%, 35px 35px;
+            z-index: 1;
+        }
+
+        .main-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        /* ==========================================================================
+           2. 顶部大标题
+           ========================================================================== */
+        .top-header {
+            position: absolute;
+            top: 55px;
+            width: 100%;
+            text-align: center;
+            z-index: 30;
+        }
+
+        .main-title {
+            font-size: 52px; 
+            font-weight: 900; 
+            letter-spacing: 10px;
+            background: linear-gradient(to bottom, #ffffff 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 15px rgba(0, 242, 254, 0.5));
+        }
+
+        /* ==========================================================================
+           3. 正中央核心：“AI” 巨型气泡
+           ========================================================================== */
+        .center-bubble-wrapper {
+            position: relative;
+            width: 290px; 
+            height: 290px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: centerBubbleSlowPath 10s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .hud-center-bubble {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12); 
+            border: 2px solid rgba(255, 255, 255, 0.95); 
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.4),                       
+                inset 0 0 40px rgba(255, 255, 255, 0.3),           
+                inset 0 25px 30px rgba(255, 255, 255, 0.85),       
+                inset 0 -20px 45px rgba(0, 242, 254, 0.5),         
+                0 0 35px rgba(0, 242, 254, 0.3);                    
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            overflow: hidden; 
+            z-index: 5;
+            animation: realBubbleWobble 5s ease-in-out infinite; 
+        }
+
+        .bubble-liquid-glow {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%; left: -50%;
+            background: radial-gradient(circle at 35% 35%, rgba(0, 242, 254, 0.45) 0%, transparent 60%);
+            animation: bubbleSelfRotate 12s linear infinite; 
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hud-center-bubble::after {
+            content: '';
+            position: absolute;
+            top: 4%; left: 10%;
+            width: 110px; height: 44px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 50% / 100% 100% 0% 0%;
+            transform: rotate(-25deg);
+            filter: drop-shadow(0 2px 4px rgba(255,255,255,0.4));
+            pointer-events: none;
+            z-index: 6; 
+        }
+
+        .center-ai-text {
+            position: relative;
+            font-size: 95px;      
+            font-weight: 900;      
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; 
+            letter-spacing: 2px;   
+            color: #ffffff; 
+            text-shadow: 
+                0 0 15px rgba(0, 242, 254, 0.8),
+                0 4px 8px rgba(0, 0, 0, 0.5);
+            z-index: 15; 
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           4. 周边业务卡片
+           ========================================================================== */
+        .card-wrapper {
+            position: absolute;
+            width: 190px; 
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 6;
+            transform-style: preserve-3d;
+        }
+
+        .hud-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15); 
+            border: 2px solid rgba(255, 255, 255, 0.95); 
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.35),
+                inset 0 0 25px rgba(255, 255, 255, 0.2),           
+                inset 0 16px 22px rgba(255, 255, 255, 0.85),       
+                inset 0 -12px 25px rgba(0, 242, 254, 0.4);        
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            overflow: hidden;
+            z-index: 5;
+            animation: realBubbleWobble 6s ease-in-out infinite alternate;
+            transition: all 0.4s ease;
+        }
+
+        .hud-card::after {
+            content: '';
+            position: absolute;
+            top: 4%; left: 10%;
+            width: 65px; height: 26px; 
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 50% / 100% 100% 0% 0%;
+            transform: rotate(-25deg);
+            filter: drop-shadow(0 2px 3px rgba(255,255,255,0.6));
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .hud-card::before {
+            content: '';
+            position: absolute;
+            bottom: 6%; right: 14%;
+            width: 40px; height: 12px;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 50% / 0% 0% 100% 100%;
+            transform: rotate(-15deg);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .card-text {
+            width: 100%;
+            color: #ffffff; 
+            text-align: center;
+            padding: 0 8px;       
+            line-height: 1.4;     
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8)); 
+        }
+
+        .prefix-ai {
+            display: block;
+            font-size: 24px;      
+            font-weight: 900;     
+            color: #00f2fe; 
+            letter-spacing: 1px;
+            margin-bottom: 2px;   
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .content-text {
+            display: block;
+            font-size: 21px;      
+            font-weight: 900;     
+            color: #ffffff; 
+            letter-spacing: 0.5px;
+        }
+
+        .card-wrapper:hover .hud-card {
+            transform: scale(1.08);
+            border-color: #00f2fe;
+            box-shadow: 
+                0 25px 45px rgba(0, 242, 254, 0.4), 
+                inset 0 0 35px rgba(0, 242, 254, 0.8), 
+                inset 0 14px 25px #ffffff;
+        }
+
+        /* 漫游轨道动效 */
+        .pos-left-1 { top: 14%; left: 17%; animation: macroPathUnderTop 10s linear infinite; animation-delay: -1.5s; }
+        .pos-left-2 { top: 41%; left: 11%; animation: macroPathLeftWild 13s linear infinite; animation-delay: -5.0s; } 
+        .pos-left-3 { bottom: 14%; left: 17%; animation: macroPathUnderLeft 11s ease-in-out infinite; animation-delay: -2.8s; }
+        .pos-right-1 { top: 14%; right: 17%; animation: macroPath4 8.5s linear infinite; animation-delay: -3.0s; }
+        .pos-right-2 { top: 41%; right: 11%; animation: macroPath5 14s linear infinite; animation-delay: -7.5s; } 
+        .pos-right-3 { bottom: 14%; right: 17%; animation: macroPathUnderRight 12.5s ease-in-out infinite; animation-delay: -9.2s; }
+
+        /* ==========================================================================
+           5. 🔴 数字化展厅专用双轨媒体展示舱（支持 Iframe 和 本地 MP4 智能自适应）
+           ========================================================================== */
+        .video-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 100;
+            background-color: #000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+        .video-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .video-overlay iframe, .video-overlay video { 
+            width: 100%; 
+            height: 100%; 
+            border: none;
+            object-fit: cover; /* 确保本地 MP4 保持极致高清且全屏铺满 */
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 40px; right: 50px;
+            padding: 12px 30px;
+            background: #00f2fe;
+            border: none;
+            color: #071126;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 110;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: #ffffff; color: #071126; transform: scale(1.05); }
+
+        /* 动画物理矩阵 */
+        @keyframes realBubbleWobble {
+            0%, 100% { border-radius: 50%; }
+            25% { border-radius: 47% 53% 48% 52% / 53% 47% 52% 48%; }
+            50% { border-radius: 52% 48% 53% 47% / 48% 52% 47% 53%; }
+            75% { border-radius: 48% 52% 47% 53% / 52% 48% 53% 47%; }
+        }
+        @keyframes bubbleSelfRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes centerBubbleSlowPath { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -4px); } }
+        @keyframes macroPathUnderTop { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(145px, -45px); } 60% { transform: translate(215px, 40px); } 85% { transform: translate(85px, 20px); } }
+        @keyframes macroPathLeftWild { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(150px, -110px); } 70% { transform: translate(60px, -160px); } }
+        @keyframes macroPathUnderLeft { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(110px, -60px); } 70% { transform: translate(190px, 50px); } 88% { transform: translate(80px, 30px); } }
+        @keyframes macroPath4 { 0%, 100% { transform: translate(0, 0); } 28% { transform: translate(-60px, 45px); } 55% { transform: translate(-80px, 5px); } 80% { transform: translate(-25px, -20px); } }
+        @keyframes macroPath5 { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(-75px, -15px); } 75% { transform: translate(-35px, 35px); } }
+        @keyframes macroPathUnderRight { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-110px, -60px); } 65% { transform: translate(-190px, 50px); } 85% { transform: translate(-75px, 25px); } }
+    </style>
+</head>
+<body>
+
+    <div class="tech-bg"></div>
+
+    <div class="main-container" id="menu-ui">
+        
+        <div class="top-header">
+            <h1 class="main-title">广西生态环境智慧监测平台展示</h1>
+        </div>
+
+        <div class="center-bubble-wrapper">
+            <div class="hud-center-bubble">
+                <div class="bubble-liquid-glow"></div>
+            </div>
+            <span class="center-ai-text">AI</span>
+        </div>
+
+        <div class="card-wrapper pos-left-1">
+            <div class="hud-card" onclick="playMedia('air.mp4')">
+                <span class="card-text">
+                    <span class="prefix-ai">AI +</span>
+                    <span class="content-text">大气预报预警</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="card-wrapper pos-left-2">
+            <div class="hud-card" onclick="playMedia('https://player.bilibili.com/player.html?bvid=BV1sd7Q6iEdW&page=1&high_quality=1&autoplay=1&as_wide=1')">
+                <span class="card-text">
+                    <span class="prefix-ai">AI +</span>
+                    <span class="content-text">大气遥感</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="card-wrapper pos-left-3">
+            <div class="hud-card" onclick="playMedia('https://player.bilibili.com/player.html?bvid=BV1tY7X6GEFG&page=1&high_quality=1&autoplay=1&as_wide=1')">
+                <span class="card-text">
+                    <span class="prefix-ai">AI +</span>
+                    <span class="content-text">秸秆禁烧</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="card-wrapper pos-right-1">
+            <div class="hud-card" onclick="playMedia('lijiang.mp4')">
+                <span class="card-text">
+                    <span class="prefix-ai">AI +</span>
+                    <span class="content-text">数字漓江</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="card-wrapper pos-right-2">
+            <div class="hud-card" onclick="playMedia('water.mp4')">
+                <span class="card-text">
+                    <span class="prefix-ai">AI +</span>
+                    <span class="content-text">水生态</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="card-wrapper pos-right-3">
+            <div class="hud-card" onclick="playMedia('https://player.bilibili.com/player.html?bvid=BV12R7Q6MEYb&page=1&high_quality=1&autoplay=1&as_wide=1')">
+                <span class="card-text">
+                    <span class="prefix-ai">AI +</span>
+                    <span class="content-text">鸟类声纹</span>
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="video-overlay" id="v-player">
+        <button class="back-btn" onclick="closeMedia()">[ 返回首页 ]</button>
+        <div id="media-core-box" style="width:100%; height:100%;"></div>
+    </div>
+
+    <script>
+        const ui = document.getElementById('menu-ui');
+        const player = document.getElementById('v-player');
+        const mediaBox = document.getElementById('media-core-box');
+
+        function playMedia(url) {
+            ui.style.opacity = '0';
+            player.classList.add('active');
+            
+            // 🚀 核心路由算法：如果是 B 站链接，用全新 Iframe 解析，强制加载 HTTPS，打破黑屏拦截
+            if (url.includes('bilibili.com') || url.includes('player.html')) {
+                mediaBox.innerHTML = `
+                    <iframe src="${url}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+                `;
+            } else {
+                // 🚀 如果传入的是本地文件名（如 air.mp4），用原生 HTML5 极速解码内核
+                mediaBox.innerHTML = `
+                    <video id="main-v" src="${url}" autoplay controls preload="auto"></video>
+                `;
+                // 本地 MP4 视频播完后自动复位切回主界面
+                const vNode = document.getElementById('main-v');
+                if(vNode) { vNode.onended = closeMedia; }
+            }
+        }
+
+        function closeMedia() {
+            player.classList.remove('active');
+            ui.style.opacity = '1';
+            // 退出瞬间完全抹除沙箱，防止声音继续残留并释放显存
+            setTimeout(() => { mediaBox.innerHTML = ''; }, 500);
+        }
+    </script>
+</body>
+</html>
